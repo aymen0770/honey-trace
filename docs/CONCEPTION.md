@@ -54,7 +54,7 @@ Principe : on-chain = preuves et états critiques ; off-chain (IPFS) = fichiers 
 - Historique append-only : aucune fonction de suppression ni de modification d'événement
 - Compilé sans avertissement ; 5 tests couvrant le flux complet et les cas d'erreur
 
-## 8. Planning (6 semaines)
+## 8. Planning (réalisé)
 | Semaine | Livrable |
 |---|---|
 | **1** | Analyse, conception, smart contract complet + tests + script de déploiement |

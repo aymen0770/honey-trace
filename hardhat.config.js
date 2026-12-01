@@ -1,4 +1,7 @@
+require("dotenv").config();
 require("@nomicfoundation/hardhat-toolbox");
+
+const { SEPOLIA_RPC_URL, PRIVATE_KEY } = process.env;
 
 /** @type import('hardhat/config').HardhatUserConfig */
 module.exports = {
@@ -8,5 +11,9 @@ module.exports = {
   },
   networks: {
     localhost: { url: "http://127.0.0.1:8545" },
+    ...(SEPOLIA_RPC_URL && PRIVATE_KEY
+      ? { sepolia: { url: SEPOLIA_RPC_URL, accounts: [PRIVATE_KEY], chainId: 11155111 } }
+      : {}),
   },
+  gasReporter: { enabled: process.env.REPORT_GAS === "true", currency: "USD" },
 };
